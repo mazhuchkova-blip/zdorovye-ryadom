@@ -1,13 +1,13 @@
 {
   "name": "Здоровье рядом",
   "short_name": "Здоровье рядом",
-  "description": "Анализы CMD и массаж «Абсолют»: запись в одно касание",
+  "description": "Анализы CMD, врачи и массаж в кабинете «Абсолют» в Лесном Городке.",
   "lang": "ru",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#FBF6EF",
-  "theme_color": "#FBF6EF",
+  "background_color": "#F6F1E8",
+  "theme_color": "#F6F1E8",
   "icons": [
     {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
     {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},

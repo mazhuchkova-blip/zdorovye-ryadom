@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Здоровье рядом</title>
 <meta name="description" content="Анализы, врачи и массаж рядом с домом в Лесном Городке.">
-<meta name="theme-color" content="#FBF6EF">
+<meta name="theme-color" content="#F6F1E8">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -14,22 +14,23 @@
 <meta name="apple-mobile-web-app-title" content="Здоровье рядом">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#FBF6EF; --card:#FFFFFF; --cream:#F4EADD; --sand:#E8D7C2; --line:#EADFD1;
-  --ink:#3A2B22; --ink2:#7B675A;
-  --warm:#A9663F; --warm-d:#8C5233; --warm-soft:#F6E9DE;
-  --blue:#3E8DCB; --blue-d:#2C75B0; --blue-soft:#E7F1F9;
+  --bg:#F6F1E8; --card:#FCF9F3; --cream:#EBE4D7; --sand:#DFD2BE; --line:#D9D0BF;
+  --ink:#302722; --ink2:#62594C;
+  --warm:#464E34; --warm-d:#394228; --warm-soft:#E8E8DB;
+  --blue:#464E34; --blue-d:#394228; --blue-soft:#E8E8DB;
   --green:#4E8C6A; --max:#6B57D6; --tg:#2AA3DC;
-  --r:22px; --shadow:0 1px 2px rgba(80,50,30,.05),0 8px 24px rgba(80,50,30,.07);
-  --serif:"Lora",Georgia,serif; --sans:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  --r:16px; --shadow:0 1px 2px rgba(48,39,34,.08);
+  --sans:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  --serif:var(--sans);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:17px/1.5 var(--sans);padding-bottom:calc(94px + env(safe-area-inset-bottom))}
 a{color:inherit;text-decoration:none}
-h1,h2,h3{margin:0;line-height:1.2;font-weight:600}
+h1,h2,h3{margin:0;line-height:1.2;font-weight:800;letter-spacing:-.035em}
 h1,h2{font-family:var(--serif)}
 .wrap{max-width:560px;margin:0 auto;padding:0 16px}
 .hide{display:none!important}
@@ -37,10 +38,10 @@ h1,h2{font-family:var(--serif)}
 /* шапка */
 header.top{padding:calc(18px + env(safe-area-inset-top)) 0 6px}
 .brand{display:flex;align-items:center;gap:12px}
-.mark{width:48px;height:48px;border-radius:15px;background:var(--cream);display:grid;place-items:center;flex:none}
-.brand h1{font-size:25px}
+.mark{width:40px;height:40px;border:1px solid var(--line);border-radius:10px;color:var(--warm);display:grid;place-items:center;flex:none}
+.brand h1{font-size:clamp(25px,7vw,35px)}
 .brand p{margin:1px 0 0;font-size:14px;color:var(--ink2)}
-.status{margin-top:14px;display:inline-flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);padding:6px 13px;border-radius:99px;font-size:14px;color:var(--ink2)}
+.status{margin-top:12px;display:inline-flex;gap:8px;align-items:center;font-size:13px;color:var(--ink2)}
 .dot{width:8px;height:8px;border-radius:50%;background:#58B07E}
 .dot.off{background:#E0A15E}
 main{padding-top:14px}
@@ -49,7 +50,14 @@ main{padding-top:14px}
 @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 
 /* большие карточки направлений */
-.dir{border-radius:26px;overflow:hidden;box-shadow:var(--shadow);margin-bottom:16px;background:var(--card)}
+.dir{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-bottom:16px;background:var(--card)}
+.dir.abs{background:var(--warm-soft)}
+.dir.abs .body{padding-bottom:14px}
+.directions{display:grid;margin-bottom:12px}
+.directions a{min-height:46px;display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid #CDD0BD;color:var(--warm-d);font-weight:750;font-size:15px}
+.directions svg{width:18px;height:18px;flex:none}
+.booking-copy{font-size:14px;color:var(--ink2);margin:0 0 8px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--warm-d);outline-offset:3px}
 .dir .pic{position:relative;height:178px;background:var(--cream) center/cover no-repeat}
 .dir .pic .tag{position:absolute;left:14px;top:14px;background:rgba(255,255,255,.92);border-radius:99px;padding:5px 12px;font-size:13px;font-weight:600}
 .dir .body{padding:16px 18px 18px}
@@ -67,7 +75,7 @@ main{padding-top:14px}
 
 .btns{display:grid;gap:10px}
 .btns.two{grid-template-columns:1fr 1fr}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border-radius:16px;font-weight:700;font-size:16px;border:0;cursor:pointer;width:100%;font-family:inherit;padding:0 12px;text-align:center}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:9px;font-weight:750;font-size:15px;border:0;cursor:pointer;width:100%;font-family:inherit;padding:0 12px;text-align:center}
 .btn{transition:transform .18s ease,filter .18s ease}
 .btn:active{transform:scale(.97);filter:brightness(.98)}
 .btn svg{width:21px;height:21px;flex:none}
@@ -141,10 +149,15 @@ main{padding-top:14px}
 .vid .cap{position:absolute;left:12px;top:12px;background:rgba(255,255,255,.92);border-radius:99px;padding:5px 12px;font-size:13px;font-weight:700;color:var(--warm-d)}
 
 /* массаж */
-.hero-abs{border-radius:26px;overflow:hidden;box-shadow:var(--shadow);margin-bottom:14px;background:var(--card)}
+.massage-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin:0 0 14px;padding:4px;background:var(--cream);border-radius:10px}
+.massage-nav a{display:grid;place-items:center;text-align:center;min-height:44px;padding:6px;border-radius:7px;font-size:13px;font-weight:750;color:var(--warm-d)}
+.massage-nav a[aria-current]{background:var(--warm);color:#fff}
+.massage-photo{display:block;width:100%;height:clamp(145px,45vw,235px);object-fit:cover;object-position:50% 62%}
+.hero-abs{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-bottom:14px;background:var(--card)}
 .hero-abs .pic{height:200px;background:var(--cream) center/cover no-repeat;position:relative}
 .hero-abs .body{padding:18px}
 .hero-abs h2{font-size:25px;margin-bottom:6px}
+.hero-abs h3,.card h3{font-size:21px;margin-bottom:6px}
 .hero-abs p{margin:0 0 14px;color:var(--ink2);font-size:15px}
 .what{background:var(--warm-soft);border-radius:var(--r);padding:18px;margin-bottom:14px}
 .what h3{font-family:var(--serif);font-size:19px;margin-bottom:6px}
@@ -183,16 +196,11 @@ details ul{margin:0;padding-left:18px}
 
 /* нижнее меню */
 nav.tabs{position:fixed;left:0;right:0;bottom:0;background:transparent;padding:8px 10px calc(8px + env(safe-area-inset-bottom));z-index:10;pointer-events:none}
-nav.tabs .in{max-width:540px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);padding:5px;border-radius:24px;background:linear-gradient(135deg,rgba(255,255,255,.86),rgba(248,241,233,.68));border:1px solid rgba(255,255,255,.92);box-shadow:0 12px 30px rgba(78,55,40,.16),inset 0 1px 0 rgba(255,255,255,.95);backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);pointer-events:auto;overflow:hidden}
-nav.tabs a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:60px;font-size:12px;font-weight:700;color:var(--ink2);padding:6px 0;border-radius:19px;transition:transform .22s cubic-bezier(.2,.8,.2,1),background .22s ease,color .22s ease,box-shadow .22s ease}
-nav.tabs a svg{width:28px;height:28px;stroke-width:2.2;transition:transform .28s cubic-bezier(.2,.9,.2,1),filter .22s ease}
-nav.tabs a:active{transform:scale(.93)}
-nav.tabs a.on{color:var(--ink);background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(244,233,222,.82));box-shadow:0 5px 14px rgba(82,58,42,.13),inset 0 1px 0 #fff;transform:translateY(-1px)}
-nav.tabs a.on.b{color:var(--blue-d);background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(219,235,247,.84))}
-nav.tabs a.on.w{color:var(--warm-d);background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(246,224,208,.84))}
-nav.tabs a.on svg{transform:translateY(-1px) scale(1.08);animation:tabPop .34s cubic-bezier(.2,.9,.2,1)}
-@keyframes tabPop{0%{transform:translateY(1px) scale(.86)}70%{transform:translateY(-2px) scale(1.13)}100%{transform:translateY(-1px) scale(1.08)}}
-@media (prefers-reduced-motion:reduce){nav.tabs a,nav.tabs a svg,.btn{transition:none}nav.tabs a.on svg{animation:none}}
+nav.tabs .in{max-width:540px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:4px;border-radius:13px;background:var(--card);border:1px solid var(--line);box-shadow:0 4px 16px rgba(48,39,34,.09);pointer-events:auto;overflow:hidden}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:52px;font-size:11px;font-weight:700;color:var(--ink2);padding:6px 0;border-radius:8px}
+nav.tabs a svg{width:20px;height:20px;stroke-width:1.65}
+nav.tabs a.on{color:var(--warm-d);background:var(--warm-soft);font-weight:800}
+@media (prefers-reduced-motion:reduce){.screen.on{animation:none}.btn{transition:none}}
 
 .sheet{position:fixed;inset:0;background:rgba(40,25,15,.4);display:none;align-items:flex-end;z-index:20}
 .sheet.show{display:flex}
@@ -207,7 +215,7 @@ nav.tabs a.on svg{transform:translateY(-1px) scale(1.08);animation:tabPop .34s c
 
 <header class="top"><div class="wrap">
   <div class="brand">
-    <div class="mark"><svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" fill="#A9663F"/><circle cx="12" cy="10" r="4.1" fill="#3E8DCB"/></svg></div>
+    <div class="mark" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
     <div><h1>Здоровье рядом</h1><p>Анализы, врачи и массаж рядом с домом</p></div>
   </div>
   <div class="status"><span class="dot" id="stDot"></span><span id="stText">…</span></div>
@@ -218,21 +226,25 @@ nav.tabs a.on svg{transform:translateY(-1px) scale(1.08);animation:tabPop .34s c
 <!-- ГЛАВНАЯ -->
 <section class="screen on" id="s-home">
   <div class="dir cmd">
-    <div class="pic" id="cmdPic"><span class="tag">Анализы и врачи</span></div>
     <div class="body">
       <h2>Анализы и врачи</h2>
       <p>Анализы, терапевт, гинеколог, УЗИ. Срочные: сдали утром, результат вечером.</p>
       <a class="team" href="#doctors"><span class="av" id="teamAv"></span><span id="teamTxt">Врачи CMD</span></a>
-      <div class="btns two"><a class="btn call-cmd" data-call="cmd">Позвонить</a><a class="btn soft-b" href="#tests">Цены</a></div>
+      <p class="booking-copy">Позвоните для записи.</p>
+      <div class="btns two"><a class="btn call-cmd" data-call="cmd">Позвонить</a><a class="btn soft-b" href="#tests">Цены на анализы</a></div>
     </div>
   </div>
 
   <div class="dir abs">
-    <div class="pic" id="absPic"><span class="tag">Кабинет «Абсолют»</span><div class="abs-logo" id="absLogo"></div></div>
     <div class="body">
       <h2>Массаж</h2>
-      <p>FOHOW массаж | Результат за 1 сеанс</p>
-      <div class="btns two"><a class="btn tg" href="https://t.me/+W4UX751efw9mMjJi" target="_blank" rel="noopener">Обсудить в Telegram</a><a class="btn soft-w" href="#massage">Услуги и цены</a></div>
+      <p>Массажный кабинет «Абсолют»</p>
+      <div class="directions">
+        <a href="#massage-manual">Ручной массаж <span aria-hidden="true">→</span></a>
+        <a href="#massage-fohow">Аппаратный FOHOW <span aria-hidden="true">→</span></a>
+      </div>
+      <p class="booking-copy">Позвоните для записи.</p>
+      <div class="btns"><a class="btn call-abs" data-call="massage">Позвонить</a></div>
     </div>
   </div>
 
@@ -253,14 +265,14 @@ nav.tabs a.on svg{transform:translateY(-1px) scale(1.08);animation:tabPop .34s c
   <div class="chips" id="cats"></div>
   <div class="list" id="tests"></div>
   <p class="note">Цены справочные. Точную стоимость и подготовку подскажет администратор.</p>
-  <div class="card"><h2>Записаться на анализы</h2><p class="sub">Позвоните или напишите, подберём удобное время.</p><div data-book="cmd"></div></div>
+  <div class="card"><h2>Запись на анализы</h2><p class="sub">Позвоните для записи.</p><div data-book="cmd"></div></div>
 </section>
 
 <!-- ВРАЧИ -->
 <section class="screen" id="s-doctors">
   <div class="pagehead"><h2>Врачи CMD</h2><p>Принимают в Лесном Городке, Фасадная, 2к2.</p></div>
   <div id="docs"></div>
-  <div class="card"><h2>Записаться к врачу</h2><p class="sub">Администратор подскажет ближайшее свободное время.</p><div data-book="cmd"></div></div>
+  <div class="card"><h2>Запись к врачу</h2><p class="sub">Позвоните для записи.</p><div data-book="cmd"></div></div>
 </section>
 
 <!-- КАРТОЧКА ВРАЧА -->
@@ -271,13 +283,39 @@ nav.tabs a.on svg{transform:translateY(-1px) scale(1.08);animation:tabPop .34s c
 
 <!-- МАССАЖ -->
 <section class="screen" id="s-massage">
+  <div class="pagehead"><h2>Массаж</h2><p>Массажный кабинет «Абсолют»</p></div>
+  <nav class="massage-nav" aria-label="Виды массажа">
+    <a href="#massage-manual" data-massage-link="manual" aria-current="true">Ручной массаж</a>
+    <a href="#massage-fohow" data-massage-link="fohow">Аппаратный FOHOW</a>
+  </nav>
+  <section aria-labelledby="manualHeading" data-massage-panel="manual">
+    <div class="hero-abs">
+      <img class="massage-photo" src="img/manual-massage.jpg" alt="Ручной массаж спины">
+      <div class="body">
+        <h3 id="manualHeading">Ручной массаж</h3>
+        <p>Позвоните для записи.</p>
+        <div data-book="massage"></div>
+      </div>
+    </div>
+    <h3 class="sec-t">Услуги и цены</h3>
+    <div class="list">
+      <div class="row"><div><div class="nm">Массаж шейно-воротниковой зоны</div><div class="ds">15 мин</div></div><div class="pr">1&nbsp;500 ₽</div></div>
+      <div class="row"><div><div class="nm">Массаж грудного отдела позвоночника</div><div class="ds">20 мин</div></div><div class="pr">1&nbsp;700 ₽</div></div>
+      <div class="row"><div><div class="nm">Массаж пояснично-крестцовой зоны</div><div class="ds">20 мин</div></div><div class="pr">1&nbsp;500 ₽</div></div>
+      <div class="row"><div><div class="nm">Массаж шейно-воротниковой зоны и головы</div><div class="ds">30 мин</div></div><div class="pr">2&nbsp;200 ₽</div></div>
+      <div class="row"><div><div class="nm">Массаж спины</div><div class="ds">40 мин</div></div><div class="pr">2&nbsp;500 ₽</div></div>
+      <div class="row"><div><div class="nm">Классический массаж спины и воротниковой зоны</div><div class="ds">30 мин</div></div><div class="pr">2&nbsp;800 ₽</div></div>
+      <div class="row"><div><div class="nm">Общий массаж всего тела</div><div class="ds">90 мин</div></div><div class="pr">4&nbsp;500 ₽</div></div>
+      <div class="row"><div><div class="nm">Массаж сустава</div><div class="ds">10–15 мин</div></div><div class="pr">1&nbsp;300 ₽</div></div>
+    </div>
+  </section>
+  <section aria-labelledby="fohowHeading" data-massage-panel="fohow" hidden>
       <div class="hero-abs">
-        <div class="pic" id="absPic2"></div>
+        <img class="massage-photo" src="img/g-device.jpg" alt="Аппарат для массажа FOHOW" loading="lazy">
         <div class="body">
-          <h2>Место, где тело просыпается</h2>
-          <p>FOHOW массаж | Результат за 1 сеанс<br>Древняя китайская методика для женского и мужского здоровья</p>
-          <p>Дарим скидку -10% на первый сеанс<br>ОГРАНИЧЕННОЕ ПРЕДЛОЖЕНИЕ</p>
-          <div class="btns"><a class="btn tg" href="https://t.me/+W4UX751efw9mMjJi" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 4.5 2.5 11.8l6 2.2 2.3 6.5 3.4-4.2 5 3.7z"></path><path d="m8.5 14 9-6.5"></path></svg>Telegram</a></div>
+          <h3 id="fohowHeading">Аппаратный массаж FOHOW</h3>
+          <p>Позвоните для записи.</p>
+          <div data-book="massage"></div>
         </div>
       </div>
 
@@ -326,10 +364,9 @@ nav.tabs a.on svg{transform:translateY(-1px) scale(1.08);animation:tabPop .34s c
       <details><summary>Противопоказания к процедурам</summary><div class="in"><ul><li>◽️ Значительное ослабление функций сердца, легких, почек</li><li>◽️ Злокачественные опухоли</li><li>◽️ Острые инфекционные заболевания</li><li>◽️ Различные геморрагические заболевания, сопровождающиеся кровотечением</li><li>◽️ Беременность и менструальный период</li><li>◽️ После употребления алкоголя</li><li>◽️ Наличие в теле инородных предметов</li><li>◽️ Реабилитационный период после перенесенных операций на сердце, либо серьезные пороки сердца</li><li>◽️ Тяжелые формы гипертонии</li><li>◽️ Остеопороз и ломкость костей</li><li>◽️ Другие крайне тяжелые заболевания</li></ul></div></details>
 
       <div class="what"><h3>Не откладывайте заботу о себе в долгий ящик</h3><p>Каждый день без действия — это день с болью и усталостью.</p><p>FOHOW массаж — инвестиция в здоровье, которая окупается с первого сеанса.</p></div>
-      <details><summary>Контактная информация</summary><div class="in"><p><b>Телефон</b><br><a href="tel:+79030035818">+7 (903) 003-58-18</a></p><p><b>Электронная почта</b><br><a href="mailto:Lionmp@bk.ru">Lionmp@bk.ru</a></p><p><b>Мы в телеграме:</b><br><a href="https://t.me/+W4UX751efw9mMjJi" target="_blank" rel="noopener">Наш ТГ</a></p><p>УЛ. ФАСАДНАЯ, 2 К 2 ЛЕСНОЙ ГОРОДОК, МОСКОВСКАЯ ОБЛ., РОССИЯ, 143080</p></div></details>
-
-      <div class="card"><h2>Первый сеанс со скидкой 10%</h2><p class="sub">Расскажем, как проходит процедура и какие условия действуют для первого посещения.</p><div class="btns"><a class="btn tg" href="https://t.me/+W4UX751efw9mMjJi" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 4.5 2.5 11.8l6 2.2 2.3 6.5 3.4-4.2 5 3.7z"></path><path d="m8.5 14 9-6.5"></path></svg>Telegram</a></div></div>
-    </section>
+      <div class="card"><h3>Запись на FOHOW</h3><p class="sub">Позвоните для записи. Администратор подскажет условия первого посещения.</p><div data-book="massage"></div></div>
+  </section>
+</section>
 
 <!-- КОНТАКТЫ -->
 <section class="screen" id="s-contacts">
@@ -345,11 +382,13 @@ nav.tabs a.on svg{transform:translateY(-1px) scale(1.08);animation:tabPop .34s c
   <div class="card">
     <h2 style="color:var(--blue-d)">CMD · анализы и врачи</h2>
     <div class="kv"><div><span>Часы работы</span><b id="hCmd"></b></div><div><span>Телефон</span><b id="pCmd"></b></div></div>
+    <p class="booking-copy">Позвоните для записи.</p>
     <div data-book="cmd"></div>
   </div>
   <div class="card">
     <h2 style="color:var(--warm-d)">«Абсолют» · массаж</h2>
     <div class="kv"><div><span>Часы работы</span><b id="hMas"></b></div><div><span>Телефон</span><b id="pMas"></b></div></div>
+    <p class="booking-copy">Позвоните для записи.</p>
     <div data-book="massage"></div>
   </div>
   <div class="install" id="install2">
@@ -361,11 +400,11 @@ nav.tabs a.on svg{transform:translateY(-1px) scale(1.08);animation:tabPop .34s c
 
 </main>
 
-<nav class="tabs"><div class="in">
+<nav class="tabs" aria-label="Основные разделы"><div class="in">
   <a href="#home" data-t="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Главная</a>
   <a href="#tests" data-t="tests" class="b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6A2 2 0 0 0 19 18l-5-9V3"/></svg>Анализы</a>
   <a href="#doctors" data-t="doctors" class="b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M5 21v-1a7 7 0 0 1 14 0v1"/></svg>Врачи</a>
-  <a href="#massage" data-t="massage" class="w"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2M4 12c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2M4 16.5c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2"/></svg>Массаж</a>
+  <a href="#massage" data-t="massage" class="w"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V6a2 2 0 0 1 4 0v5-7a2 2 0 0 1 4 0v7-5a2 2 0 0 1 4 0v9a7 7 0 0 1-7 7h-1a7 7 0 0 1-5-2l-4-4a2 2 0 0 1 3-3l2 2"/></svg>Массаж</a>
   <a href="#contacts" data-t="contacts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Контакты</a>
 </div></nav>
 
@@ -383,19 +422,10 @@ nav.tabs a.on svg{transform:translateY(-1px) scale(1.08);animation:tabPop .34s c
 <script>
 /* === НАСТРОЙКА === ID Google-таблицы (доступ «Все, у кого есть ссылка» → «Читатель») */
 var SHEET_ID = "1kYmb8Alql9mFfBaphowiLvVH1QO5WS0OzlLO-qPxLcU";
-/* Картинки оформления (не из таблицы) */
-var IMG = {
-  cmd: "img/cmd-card.jpg",
-  absCard: "img/abs-card.jpg",
-  absHero: "img/abs-hero.jpg",
-  absLogo: "img/absolut-logo.jpg"
-};
 var FALLBACK_TABS = {"Контакты": "Что,Значение,Ссылка,Подсказка\nТелефон CMD,+7 (903) 003-58-18,,Номер для кнопки «Позвонить в CMD»\nMAX CMD,,,Ссылка на чат CMD в MAX. Пусто = кнопки MAX нет\nЧасы CMD,Пн–Пт 07:00–19:00 · Сб–Вс 07:00–17:00,,Формат: Пн–Пт 07:00–19:00 · Сб–Вс 07:00–17:00\nТелефон массаж,+7 (903) 003-58-18,,Номер для кнопки «Позвонить» в массаже\nTelegram массаж,,https://t.me/+W4UX751efw9mMjJi,Ссылка на Telegram\nMAX массаж,,,Ссылка на MAX массажиста. Пусто = кнопки MAX нет\nЧасы массаж,По записи,,Например: По записи\nАдрес,\"Лесной Городок, ул. Фасадная, 2, корп. 2\",https://yandex.ru/maps/org/cmd_tsentr_molekulyarnoy_diagnostiki/218851901787/,Ссылка ведёт на Яндекс Карты\n", "Акции": "Заголовок,Текст,Показывать\nСкидка 10% на анализы,Скидка на лабораторные анализы в CMD Лесной Городок,да\nСрочные анализы,\"В будни сдайте до 09:10, результат придёт в тот же день до 19:00\",да\n−10% на первый массаж,Скидка на первый сеанс в кабинете «Абсолют»,да\n", "Врачи": "ФИО,Специальность,Стаж,Возраст пациентов,\"Цена приёма, ₽\",Фото,Онлайн-запись,Что делает (через ;),Образование (через ;),Показывать\nКарзакова Дарья Валерьевна,\"Акушер-гинеколог, врач УЗИ\",7 лет,приём с 18 лет,,img/karzakova.jpg,https://www.cmd-online.ru/meditsinskie-uslugi/vrachi/karzakova-darya-valerevna/,Консультация акушера-гинеколога; Ультразвуковая диагностика,\"2019 · Кемеровский государственный медицинский университет, лечебное дело; 2026 · НМИЦ АГП им. В.И. Кулакова, ординатура по акушерству и гинекологии\",да\nИгнатова Татьяна Петровна,Врач УЗИ,13 лет,дети с 14 лет,,img/ignatova.jpg,https://www.cmd-online.ru/meditsinskie-uslugi/vrachi/ignatova-tatyana-petrovna/,УЗИ органов брюшной полости; УЗИ почек и мочевыделительной системы; УЗИ щитовидной железы; УЗИ лимфатических узлов; УЗИ органов малого таза у женщин; УЗИ при беременности,\"2013 · РНИМУ им. Н.И. Пирогова, лечебное дело; 2014 · интернатура по акушерству и гинекологии; 2015 · МОНИКИ им. М.Ф. Владимирского, переподготовка по ультразвуковой диагностике\",да\nНурматова Эльвира Махмудовна,Врач УЗИ,22 года,дети с 3 лет,,img/nurmatova.jpg,https://www.cmd-online.ru/meditsinskie-uslugi/vrachi/nurmatova-elvira-makhmudovna/,УЗИ щитовидной железы; УЗИ сосудов; УЗИ органов малого таза у женщин; УЗИ органов брюшной полости; УЗИ мочеполовой системы у мужчин; УЗИ молочных желёз; УЗИ почек; УЗИ лимфатических узлов,\"1993 · Саратовский государственный медицинский институт, лечебное дело; 2005 · переподготовка по ультразвуковой диагностике; 2024 · РМАНПО, повышение квалификации и аккредитация по ультразвуковой диагностике\",да\nВинтер Наталья Викторовна,Терапевт,21 год,,2250,img/vinter.png,,Консультация терапевта,\"2004 · Амурская государственная медицинская академия; 2017 · «Терапия», РМАНПО; 2020 · «Терапия», АНО ДПО «Единый центр подготовки кадров»\",да\nГуськова Ольга Шарафовна,\"Акушер-гинеколог, репродуктолог, врач УЗИ\",15 лет,приём взрослых,2700,img/guskova.jpg,,Консультация акушера-гинеколога; Ультразвуковая диагностика; Приём по записи; Повторный приём — 2 500 ₽; Выезд на дом не предусмотрен,\"2011 · Московский государственный медико-стоматологический университет, лечебное дело; 2011 · Центральная государственная медицинская академия Управления делами Президента РФ, ультразвуковая диагностика; 2012 · МГМСУ, интернатура по акушерству и гинекологии; 2022 · РМАНПО, аккредитация по акушерству и гинекологии от 27.04.2022; 2024 · НМИЦ акушерства, гинекологии и перинатологии им. В.И. Кулакова, вспомогательные репродуктивные технологии в лечении женского и мужского бесплодия, с практическим курсом; 2026 · РМАНПО, аккредитация по ультразвуковой диагностике от 25.08.2026\",да\n", "Анализы": "Анализ,Категория,\"Цена, ₽\"\n\"Общий анализ крови + СОЭ, лейкоформула\",Кровь,820\nОбщий анализ мочи,Кровь и моча,445\nГлюкоза,Биохимия,335\nГликированный гемоглобин (HbA1c),Биохимия,870\nХолестерин общий,Биохимия,375\nЛПНП-холестерин,Биохимия,395\nЛПВП-холестерин,Биохимия,425\nТриглицериды,Биохимия,385\nАЛТ,Биохимия,350\nАСТ,Биохимия,350\nБилирубин общий,Биохимия,390\nКреатинин,Биохимия,385\nМочевая кислота,Биохимия,385\nФерритин,Биохимия,795\nЖелезо,Биохимия,380\nС-реактивный белок (высокочувствительный),Биохимия,660\nВитамин D (25-OH),Витамины,2175\nВитамин B12,Витамины,1120\nТТГ,Гормоны,620\nТ4 свободный,Гормоны,685\nАнтитела к ТПО,Гормоны,840\nИнсулин,Гормоны,930\nПролактин,Гормоны,740\nЭстрадиол,Гормоны,740\nФСГ,Гормоны,740\nЛГ,Гормоны,740\nПрогестерон,Гормоны,750\nТестостерон,Гормоны,730\nАнтимюллеров гормон (АМГ),Гормоны,1840\nПСА общий,Мужское здоровье,810\nСпермограмма,Мужское здоровье,2150\nУрогенитальные инфекции у мужчин (комплекс ПЦР),Мужское здоровье,2495\nУрогенитальные инфекции у женщин (комплекс ПЦР),Женское здоровье,3615\nВПЧ-тест расширенный,Женское здоровье,2025\nПАП-тест жидкостный,Женское здоровье,2140\nМазок на флору (микроскопия),Женское здоровье,590\nПротромбин + МНО,Свёртываемость,530\nD-димер,Свёртываемость,1830\nГруппа крови + резус-фактор,Кровь и моча,895\nВИЧ (антитела + антиген p24),Инфекции,605\nГепатит B (HBsAg),Инфекции,550\nГепатит C (anti-HCV),Инфекции,790\nСифилис (RPR),Инфекции,485\nХеликобактер — дыхательный тест,Инфекции,2595\nКал на яйца гельминтов и цисты,Инфекции,635\nБиохимическое обследование (программа),Комплексы,5095\n", "Массаж": "Процедура,Длительность и состав,\"Цена, ₽\"\nБЭМ тела,60 мин,4500\nБЭМ «Стройный силуэт»,60 мин,4600\nБЭМ «Лифтинг груди»,15 мин,1125\nБЭМ «Молодость+»,\"120 мин · УЗ-подтяжка лица, уход, проработка головы\",8500\nУЗ-подтяжка лица (пептидный комплекс),60 мин,4600\nУЗ-подтяжка лица и декольте,30 мин,2400\nУЗ-подтяжка рук,30 мин,2000\nТермокапсула,45 мин,3000\nКомплекс: БЭМ тела + термокапсула,60 мин,6000\nСогревающее масло HerbaV Oil (дополнение),,750\n"};
 
 var ICON = {
   call:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>',
-  msg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.5L3 21l1.5-5.4A8.5 8.5 0 1 1 21 12z"/></svg>',
-  tg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 4.5 2.5 11.8l6 2.2 2.3 6.5 3.4-4.2 5 3.7z"/><path d="m8.5 14 9-6.5"/></svg>',
   web:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>'
 };
 
@@ -437,7 +467,6 @@ function tabsToItems(T){
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function price(p){ if(!p) return ""; if(!/^\s*[\d\s.,]+\s*₽?\s*$/.test(p)) return esc(p); var n=Number(p.replace(/[^\d.,]/g,"").replace(",",".")); return n.toLocaleString("ru-RU")+" ₽"; }
 function tel(p){ return "tel:"+String(p).replace(/[^\d+]/g,""); }
-function bg(el,url){ if(!el||!url) return; var im=new Image(); im.onload=function(){el.style.backgroundImage='url("'+url+'")'; el.classList.add("loaded");}; im.src=url; }
 
 var D={};
 function render(items){
@@ -445,33 +474,18 @@ function render(items){
   var C={}; by("контакты").forEach(function(o){C[o.n.toLowerCase()]={v:o.d,l:o.l};});
   C["телефон cmd"]={v:"+7 (903) 003-58-18",l:""};
   C["телефон массаж"]={v:"+7 (903) 003-58-18",l:""};
-  C["telegram массаж"]={v:"",l:"https://t.me/+W4UX751efw9mMjJi"};
   var c=function(k){return C[k]||{v:"",l:""};};
   D={c:c};
 
   var phone={cmd:c("телефон cmd").v, massage:c("телефон массаж").v};
   document.querySelectorAll("[data-call]").forEach(function(a){
     var key=a.getAttribute("data-call"), p=phone[key];
-    if(p){a.href=tel(p); a.innerHTML=ICON.call+(a.textContent.trim()||"Позвонить");}
-    else if(key==="massage"&&c("telegram массаж").l){a.href=c("telegram массаж").l; a.target="_blank"; a.rel="noopener"; a.innerHTML=ICON.tg+"Telegram";}
-    else a.style.display="none";
+    if(p){a.href=tel(p); a.innerHTML=ICON.call+"Позвонить";}
   });
 
-  var book={
-    cmd:[["call-cmd",phone.cmd?tel(phone.cmd):"","Позвонить в CMD",ICON.call],
-         ["max",c("max cmd").l,"Написать в MAX",ICON.msg]],
-    massage:[["call-abs",phone.massage?tel(phone.massage):"","Позвонить",ICON.call],
-             ["tg",c("telegram массаж").l,"Telegram",ICON.tg],
-             ["max",c("max массаж").l,"MAX",ICON.msg]]
-  };
   document.querySelectorAll("[data-book]").forEach(function(el){
-    var list=book[el.getAttribute("data-book")].filter(function(b){return b[1];});
-    var html=list.map(function(b){
-      var ext=b[0].indexOf("call")==0?"":' target="_blank" rel="noopener"';
-      return '<a class="btn '+b[0]+'" href="'+esc(b[1])+'"'+ext+'>'+b[3]+esc(b[2])+'</a>';
-    });
-    if(html.length==3) el.innerHTML='<div class="btns">'+html[0]+'<div class="btns two">'+html[1]+html[2]+'</div></div>';
-    else el.innerHTML='<div class="btns'+(html.length==2?' two':'')+'">'+html.join("")+'</div>';
+    var key=el.getAttribute("data-book");
+    el.innerHTML=phone[key]?'<div class="btns">'+callButton(phone[key],key)+'</div>':"";
   });
 
   document.getElementById("promos").innerHTML=by("акция").map(function(o){
@@ -523,12 +537,10 @@ function render(items){
   status();
 }
 
-/* картинки оформления */
-bg(document.getElementById("cmdPic"),IMG.cmd);
-bg(document.getElementById("absPic"),IMG.absCard);
-bg(document.getElementById("absPic2"),IMG.absHero);
-bg(document.getElementById("absLogo"),IMG.absLogo);
-
+function callButton(phone,key){
+  var style=key==="massage"?"call-abs":"call-cmd";
+  return '<a class="btn '+style+'" href="'+tel(phone)+'">'+ICON.call+'Позвонить</a>';
+}
 
 function renderDoctor(){
   var m=(location.hash||"").match(/^#doctor-(\d+)$/); if(!m||!D.docs) return;
@@ -536,13 +548,14 @@ function renderDoctor(){
   if(!o){ box.innerHTML='<div class="card"><p class="sub">Врач не найден.</p></div>'; return; }
   var parts=o.d.split("·").map(function(s){return s.trim();});
   var list=function(s){return s.split(";").map(function(x){return x.trim();}).filter(Boolean);};
-  var phone=D.c("телефон cmd").v, max=D.c("max cmd").l;
+  var phone=D.c("телефон cmd").v;
   box.innerHTML=(o.l?'<div class="dphoto" style="background-image:url(\''+esc(o.l)+'\')"></div>':'')+
     '<div class="dname">'+esc(o.n)+'</div><div class="dspec">'+esc(parts[0]||"")+'</div>'+
     '<div class="facts">'+parts.slice(1).map(function(p){return '<span>'+esc(p)+'</span>';}).join("")+(o.p?'<span>Приём: '+price(o.p)+'</span>':'')+'</div>'+
-    '<div class="card"><h2>Записаться</h2><div class="btns">'+
-      (o.z?'<a class="btn call-cmd" href="'+esc(o.z)+'" target="_blank" rel="noopener">'+ICON.web+'Онлайн на сайте CMD</a>':'')+
-      '<div class="btns two">'+(phone?'<a class="btn soft-b" href="'+tel(phone)+'">'+ICON.call+'Позвонить</a>':'')+(max?'<a class="btn max" href="'+esc(max)+'" target="_blank" rel="noopener">'+ICON.msg+'MAX</a>':'')+'</div></div></div>'+
+    '<div class="card"><h2>Запись на приём</h2><p class="sub">Позвоните для записи.</p><div class="btns">'+
+      (phone?callButton(phone,"cmd"):'')+
+      (o.z?'<a class="btn soft-b" href="'+esc(o.z)+'" target="_blank" rel="noopener">'+ICON.web+'Онлайн на сайте CMD</a>':'')+
+    '</div></div>'+
     (o.u?'<div class="card"><h2>Что делает</h2><ul class="svc">'+list(o.u).map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ul></div>':'')+
     (o.e?'<div class="card"><h2>Образование</h2><div class="edu">'+list(o.e).map(function(x){return '<div>'+esc(x)+'</div>';}).join("")+'</div></div>':'');
 }
@@ -573,10 +586,26 @@ function status(){
 
 function route(){
   var h=(location.hash||"#home").slice(1); var tab=h;
+  if(/^massage(?:-manual|-fohow)?$/.test(h)){
+    var direction=h==="massage-fohow"?"fohow":"manual";
+    h=tab="massage";
+    document.querySelectorAll("[data-massage-panel]").forEach(function(panel){
+      panel.hidden=panel.getAttribute("data-massage-panel")!==direction;
+    });
+    document.querySelectorAll("[data-massage-link]").forEach(function(link){
+      if(link.getAttribute("data-massage-link")===direction) link.setAttribute("aria-current","true");
+      else link.removeAttribute("aria-current");
+    });
+  }
   if(/^doctor-\d+$/.test(h)){ h="doctor"; tab="doctors"; renderDoctor(); }
   if(!document.getElementById("s-"+h)) h=tab="home";
   document.querySelectorAll(".screen").forEach(function(s){s.classList.toggle("on",s.id=="s-"+h);});
-  document.querySelectorAll("nav.tabs a").forEach(function(a){a.classList.toggle("on",a.getAttribute("data-t")==tab);});
+  document.querySelectorAll("nav.tabs a").forEach(function(a){
+    var active=a.getAttribute("data-t")===tab;
+    a.classList.toggle("on",active);
+    if(active) a.setAttribute("aria-current","page");
+    else a.removeAttribute("aria-current");
+  });
   window.scrollTo(0,0);
 }
 window.addEventListener("hashchange",route); route(); setInterval(status,60000);
