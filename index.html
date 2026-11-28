@@ -144,15 +144,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .gal{display:flex;gap:10px;overflow-x:auto;margin:0 -16px 18px;padding:2px 16px 6px;scroll-snap-type:x mandatory;scrollbar-width:none}
 .gal::-webkit-scrollbar{display:none}
 .gal img{flex:0 0 46%;max-width:220px;aspect-ratio:3/4;object-fit:cover;border-radius:18px;scroll-snap-align:start;background:var(--cream)}
-.vid{border-radius:24px;overflow:hidden;box-shadow:var(--shadow);margin-bottom:18px;background:#000;position:relative}
-.vid video{display:block;width:100%;max-height:560px;object-fit:cover}
-.vid .cap{position:absolute;left:12px;top:12px;background:rgba(255,255,255,.92);border-radius:99px;padding:5px 12px;font-size:13px;font-weight:700;color:var(--warm-d)}
 
 /* массаж */
 .massage-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin:0 0 14px;padding:4px;background:var(--cream);border-radius:10px}
 .massage-nav a{display:grid;place-items:center;text-align:center;min-height:44px;padding:6px;border-radius:7px;font-size:13px;font-weight:750;color:var(--warm-d)}
 .massage-nav a[aria-current]{background:var(--warm);color:#fff}
 .massage-photo{display:block;width:100%;height:clamp(145px,45vw,235px);object-fit:cover;object-position:50% 62%}
+.massage-video{display:block;width:100%;height:clamp(260px,86vw,390px);object-fit:contain;background:var(--ink)}
 .hero-abs{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-bottom:14px;background:var(--card)}
 .hero-abs .pic{height:200px;background:var(--cream) center/cover no-repeat;position:relative}
 .hero-abs .body{padding:18px}
@@ -311,7 +309,9 @@ nav.tabs a.on{color:var(--warm-d);background:var(--warm-soft);font-weight:800}
   </section>
   <section aria-labelledby="fohowHeading" data-massage-panel="fohow" hidden>
       <div class="hero-abs">
-        <img class="massage-photo" src="img/g-device.jpg" alt="Аппарат для массажа FOHOW" loading="lazy">
+        <video class="massage-video" aria-label="Видео: как проходит аппаратный массаж FOHOW" controls playsinline preload="metadata" poster="img/session-poster.jpg">
+          <source src="img/session.mp4" type="video/mp4">
+        </video>
         <div class="body">
           <h3 id="fohowHeading">Аппаратный массаж FOHOW</h3>
           <p>Позвоните для записи.</p>
@@ -324,8 +324,7 @@ nav.tabs a.on{color:var(--warm-d);background:var(--warm-soft);font-weight:800}
       <details><summary>При каких проблемах мы особенно рекомендуем массажи FOHOW?</summary><div class="in"><ul><li><b>Женское здоровье</b><br>гинекология, болезненные циклы, молочные железы</li><li><b>Мужское здоровье</b><br>урология, простатит, кровообращение</li><li><b>Давление и сосуды</b><br>регуляция давления, профилактика варикоза</li><li><b>Лишний вес</b><br>избавление от отечности и целлюлита</li><li>Боли в спине, шее, суставах, мышечные зажимы</li><li>Стресс, бессонница, хроническая усталость</li></ul></div></details>
       <details><summary>Почему FOHOW эффективнее обычного массажа?</summary><div class="in"><p>FOHOW — синтез древних китайских практик и современной физиологии:</p><ul><li>🔸 Активирует энергетические каналы организма</li><li>🔸 Работает с глубокими тканями</li><li>🔸 Воздействует на биоактивные точки (как акупунктура, но без игл)</li><li>🔸 Улучшает лимфоток и выводит токсины</li><li>🔸 Даёт накопительный эффект</li></ul><p>В результате, FOHOW массажи позволяют достичь не просто расслабления, а реальных изменений в самочувствии</p></div></details>
 
-      <div class="sec-t">Как проходит сеанс</div>
-      <div class="vid"><span class="cap">Наш кабинет</span><video src="img/session.mp4" poster="img/session-poster.jpg" muted="" loop="" playsinline="" autoplay="" preload="metadata"></video></div>
+      <div class="sec-t">Кабинет и оборудование</div>
       <div class="gal">
         <img src="img/g-room.jpg" alt="Кабинет «Абсолют»" loading="lazy">
         <img src="img/g-device.jpg" alt="Биоэнергомассажёр FOHOW" loading="lazy">
