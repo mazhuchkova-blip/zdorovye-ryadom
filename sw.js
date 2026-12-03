@@ -1,4 +1,4 @@
-const CACHE='zr-v11';
+const CACHE='zr-v12';
 const SHELL=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/apple-touch-icon.png','./img/manual-massage.jpg','./img/g-device.jpg','./img/session-poster.jpg','./img/karzakova.jpg','./img/ignatova.jpg','./img/nurmatova.jpg','./img/vinter.png','./img/guskova.jpg'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)));self.skipWaiting();});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE).map(x=>caches.delete(x)))));self.clients.claim();});
